@@ -119,7 +119,9 @@ class MAX7219:
         Updates the display.
         """
         for ypos in range(8):
-            self.write_cmd(_DIGIT0 + ypos, self._buffer[ypos])
+            # BCDDigits with nDigits < 8 has a shorter buffer: blank the unused digits
+            data = self._buffer[ypos] if ypos < len(self._buffer) else 0
+            self.write_cmd(_DIGIT0 + ypos, data)
 
     def fill(self, bit_value: int) -> None:
         """
